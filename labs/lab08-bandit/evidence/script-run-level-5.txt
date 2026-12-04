@@ -1,1 +1,1 @@
-
+script -q -c "./scripts/bandit.sh 5" evidence/script-run-level-5.txt

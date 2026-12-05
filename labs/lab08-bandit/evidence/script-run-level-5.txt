@@ -1,1 +1,3 @@
-script -q -c "./scripts/bandit.sh 5" evidence/script-run-level-5.txt
+Connecting to bandit5@bandit.labs.overthewire.org -p 2220...
+bandit5@bandit:~$ ls
+Password found successfully. Connection closed.

@@ -1,6 +1,4 @@
-[04.12.2026 23:56] Aimaral: shellcheck scripts/bandit.sh > evidence/shellcheck-clean.txt 2>&1; echo "exit code: $?" >> evidence/shellcheck-clean.txt
-
-[05.12.2026 00:08] Aimaral: #!/bin/bash
+ #!/bin/bash
 
 
 

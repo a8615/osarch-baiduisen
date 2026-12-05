@@ -5,10 +5,11 @@ Machine: VM Workstation PRO
 Date: 05.12.2026
 
 ## What I did
-Steps, with commands in code blocks. Not prose about the steps.
-
-### Level 0 -> 1
+Here are the commands I used and a brief explanation for each level:
+Level 0 -> 1
+```
 cat readme
+```
 Read the readme file to get the password.
 
 Level 1 -> 2

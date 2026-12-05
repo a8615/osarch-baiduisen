@@ -1,1 +1,1 @@
-shellcheck scripts/bandit.sh > evidence/shellcheck-clean.txt 2>&1; echo "exit code: $?" >> evidence/shellcheck-clean.txt
+exit code: 0

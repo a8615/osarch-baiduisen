@@ -95,7 +95,6 @@ Successfully found all passwords and created the bash script.
 I had input bugs in the Ubuntu VM terminal, so I completed all the SSH connections using Windows PowerShell instead.
 
 ## Evidence
-
-- [evidence/](script-run-level-5.txt/) — Successful script execution
-- [evidence/](script-run-no-argument.txt/) -Error handling evidence
-- [evidence/](shellcheck-clean.txt/) - ShellCheck passing
+- evidence/script-run-level-5.txt — Successful script execution.
+- evidence/script-run-no-argument.txt — Error handling evidence.
+- evidence/shellcheck-clean.txt — ShellCheck passing.

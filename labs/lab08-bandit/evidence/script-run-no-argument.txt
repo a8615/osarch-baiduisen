@@ -1,1 +1,2 @@
-./scripts/bandit.sh > evidence/script-run-no-argument.txt 2>&1; echo "exit code: $?" >> evidence/script-run-no-argument.txt
+usage: ./scripts/bandit.sh <level>
+exit code: 1

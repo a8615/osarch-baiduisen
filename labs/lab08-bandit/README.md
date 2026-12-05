@@ -6,6 +6,7 @@ Date: 05.12.2026
 
 ## What I did
 Here are the commands I used and a brief explanation for each level:
+
 Level 0 -> 1
 ```
 cat readme

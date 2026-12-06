@@ -36,7 +36,7 @@
 
 ## Tool of the Week
 
-Week __ — `____` : [tools/____.md](tools/)
+Week 12 — `Process Monitor` : [tools/procmon.md](tools/procmon.md)
 
 ## Use of AI assistants
 

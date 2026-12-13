@@ -70,9 +70,10 @@ Path: Get-Help Stop-Service -Parameter * -> Get-Help about_CommonParameters
 
 
 ## Result
-In CMD, finding what I needed took more trial and error. For Q1, I ran sc stop /? and got syntax error 123 right away, and sc /? only gave a plain list of options without explaining how dependent services are handled. For Q7, if /? showed basic comparisons and /I for ignoring case, but there was no -ceq or pattern matching like -like and -match, and no topic pages to read up on. For Q13, wevtutil /? pointed to qe for querying events, so I had to check wevtutil qe /? next to see how to filter and limit results, with no examples to follow.
+In CMD, finding what I needed took more trial and error. For Q1, I ran sc stop /? and got syntax error 123 right away, and sc /? only gave a plain list of options without explaining how dependent services are handled. For Q7, if /? showed basic comparisons and /I for ignoring case, but there was no -ceq or pattern matching like -like and -match, and no topic pages to read up on. For Q13, wevtutil /? pointed to qe for querying events, so I had to check wevtutil 
+/? next to see how to filter and limit results, with no examples to follow.
 
-Overall, CMD was harder because its help text is short and mostly just lists switches without examples or background explanations. I got stuck most on Q1 in CMD when sc stop /? errored out, and on Q13 where PowerShell 7 didn't have Get-EventLog so I had to find Get-WinEvent, while CMD needed extra steps through wevtutil and wevtutil qe /?. PowerShell took more commands to narrow down at first, but Get-Command, Get-Help -Parameter, Get-Member, and about_* made it easier to track down the exact answer once I knew where to look.
+Overall, CMD was harder because its help text is short and mostly just lists switches without examples or background explanations. I got stuck most on Q1 in CMD when sc stop /? errored out, and on Q13 where PowerShell 7 didn't have Get-EventLog so I had to find Get-WinEvent, while CMD needed extra steps through wevtutil and wevtutil /?. PowerShell took more commands to narrow down at first, but Get-Command, Get-Help -Parameter, Get-Member, and about_* made it easier to track down the exact answer once I knew where to look.
 
 ## What did not work the first time
 

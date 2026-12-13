@@ -6,7 +6,7 @@ Date: 12.12.2026
 
 ## What I did
 
-I answered 15 questions using only the built-in PowerShell help system. For each question, I recorded the answer and the sequence of help commands that led me there. Then, I redid three of them in CMD to compare the help systems.
+I answered 15 questions using PowerShell built-in help, then checked Q1, Q7, and Q13 in CMD 
 
 ### Q1
 Answer: Stop-Service cmdlet, using the -Force parameter.
@@ -46,7 +46,7 @@ Path: Get-Help Sort-Object -Examples -> Get-Help Select-Object -Examples -> Get-
 
 ### Q10
 Answer: Test-NetConnection cmdlet, -Port parameter.
-Path: Get-Command *port* -> Get-Command *Connection* -> Get-Help Test-NetConnection -Parameter * -> Test-NetConnection -ComputerName google.com -Port 80
+Path: Get-Command *port* -> Get-Command *Connection* -> Get-Help Test-NetConnection -Parameter * -> Test-NetConnection -ComputerName localhost-Port 80
 
 ### Q11
 Answer: Import-Csv cmdlet, -Delimiter parameter.

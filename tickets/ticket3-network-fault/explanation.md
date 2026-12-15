@@ -1,1 +1,1 @@
-
+The new computers actually have working internet, so the problem is not a broken internet connection. The intern cannot open the shared folder because there is no shared folder active on the network machine (lab01-ubuntu has no file-sharing service running, and no network folder is connected on the Windows computer). Once the shared folder is set up and shared on the network with the right access permissions, the new machines will be able to open it for reporting.

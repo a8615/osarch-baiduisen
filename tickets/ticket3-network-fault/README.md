@@ -1,4 +1,4 @@
-# Ticket 3 — "The intern cannot see the shared folder"
+# Ticket 3 — “The intern cannot see the shared folder”
 
 ## 1. What was asked
 
@@ -9,34 +9,52 @@
 
 ## 2. What was actually needed
 
-- What was left out: The email did not give the names or IP addresses of the two new machines, the network path of the shared folder (like \\server\share), which computer is supposed to host that folder, or what exact error message the intern saw.
-- Where the request was wrong: Madina wrote that "the internet is broken," but both VMs actually had working internet and DNS. The real issue was only with reaching a shared folder over the local network, not with the internet connection itself.
-- What I would have asked Madina: I would have asked which folder path she was trying to open, which machine hosts it, and what error popped up on the intern's screen.
-- What I assumed instead: Since no server path was mentioned, I worked with the two lab VMs assigned to this ticket (lab01-ubuntu at 192.168.240.129 and lab02-win11 at 192.168.240.130) and checked if either of them was sharing a folder or blocking SMB connections on the local subnet.
+At first I just followed the email and checked if the internet was down. It wasn't. Both VMs could ping the gateway and 8.8.8.8 and google.com. So the email was misleading — the problem is not internet access, it's about the shared folder itself.
+
+What Madina didn't give us: the actual path of the shared folder (like \\server\share), which computer is supposed to host it, or what error the intern sees. She also said it worked on Friday, which is weird because when I checked lab01-ubuntu, Samba wasn't even installed, and lab02-win11 only had the default admin shares. So either there was another file server that isn't in this lab, or the sharing service got removed/stopped somehow.
+
+If I could ask her something, I would ask for the exact folder path and the machine name. Since I couldn't, I just assumed the folder should be reachable from the two VMs on the 192.168.240.0/24 subnet, and checked both for SMB.
 
 ## 3. What I did
 
-- Started on lab01-ubuntu using bash and checked ip addr, ip route, and ping to the gateway (192.168.240.2), 8.8.8.8, and google.com. Everything replied with 0% packet loss, so the internet was fine.
-- Checked if lab01-ubuntu was hosting any file share using sudo ufw status, ss -tulpn, and sudo systemctl status smbd. ufw was inactive, nothing was listening on ports 445 or 139, and smbd was not even installed.
-- Moved to lab02-win11 using CMD and checked ipconfig /all, route print, and ping to the gateway, 8.8.8.8, google.com, and 192.168.240.129. Again, basic connectivity and DNS worked fine.
-- Checked file sharing on lab02-win11 with net view \\192.168.240.129, net view, net share, net use, sc query lanmanserver, and netsh advfirewall show allprofiles state. lanmanserver was running, net share only showed default admin shares (C$, E$, IPC$, ADMIN$), net use was empty, and net view \\192.168.240.129 failed with System error 53 (The network path was not found).
-- Saved the full diagnostic logs in transcript-linux.md and transcript-windows.md, and wrote the plain-language explanation for Madina in explanation.md.
+On lab01-ubuntu (bash):
+- checked ip addr and ip route — ens33 was up with 192.168.240.129/24 and default route via 192.168.240.2.
+- pinged 192.168.240.2, 8.8.8.8, and google.com. All 0% loss, so internet + DNS work.
+- checked sudo ufw status — inactive.
+- checked if anything was listening on SMB ports with ss -tulpn | grep -E "445|139" — nothing.
+- checked sudo systemctl status smbd — unit not found. So no Samba installed.
+- also checked netplan config (/etc/netplan/00-installer-config.yaml) — just default DHCP, nothing broken.
+- tried sudo netplan apply — no errors. So Ubuntu network config itself is fine.
+
+On lab02-win11 (CMD):
+- ipconfig /all and route print — got 192.168.240.130/24, gateway 192.168.240.2, default route present. DNS 192.168.240.2.
+- pinged gateway, 8.8.8.8, google.com, and 192.168.240.129 — all worked.
+- tried net view \\192.168.240.129 — got System error 53 has occurred. The network path was not found.
+- net share — only C$, E$, IPC$, ADMIN$. No user shared folder.
+- net use — empty, no mapped drives.
+- sc query lanmanserver — RUNNING (so Windows file sharing service itself is on).
+- netsh advfirewall show allprofiles state — all ON.
+- checked dir C:\Users\student — no custom share folder there either.
+
+So what I found: the network itself is working on both machines. There's just no shared folder actually being served on either machine. lab01 has no Samba, lab02 only has admin shares and nothing mapped.
+
+I saved the full command tables in transcript-linux.md and transcript-windows.md, and screenshots in evidence/. I also wrote the 3-sentence explanation in explanation.md.
 
 ### Note for Madina (3 sentences)
 
-The new computers actually have working internet, so the problem is not a broken internet connection. The intern cannot open the shared folder because there is no shared folder active on the network machine (lab01-ubuntu has no file-sharing service running, and no network folder is connected on the Windows machine). Once the shared folder is set up and shared on the network with the right access permissions, the new machines will be able to open it for reporting.
+The new computers actually have working internet, so the internet is not broken. The intern cannot open the shared folder because there is no shared folder currently active on the network machines, Ubuntu has no file-sharing service running, and the Windows machine has no network folder connected. Once the folder is actually shared from the right host with the correct permissions, the new computers will be able to open it.
 
-### Which shell made the search easier
+### Which shell was easier
 
-bash made checking things faster because commands like ip addr, ip route, and ss -tulpn | grep -E "445|139" give short, clean output and let me filter lines right away. CMD felt slower because commands like ipconfig /all and route print print a lot of extra text, though net view and net share were useful for seeing Windows share error codes directly.
+I thought bash was a bit easier for checking the network. ip addr and ip route give short output and I could pipe ss into grep right away. CMD works but ipconfig /all and route print dump a lot of text, though net view and net share were actually useful because the error codes told me directly it was an SMB path problem.
 
 ## 4. Evidence
 
-- transcript-linux.md — 4-column diagnostic table from lab01-ubuntu (bash).
-- transcript-windows.md — 4-column diagnostic table from lab02-win11 (CMD), including dead ends.
-- explanation.md — 3-sentence non-technical explanation for Madina.
-- evidence/ — screenshots of the terminal outputs from both VMs.
+- transcript-linux.md — my four-column table from lab01-ubuntu
+- transcript-windows.md — my four-column table from lab02-win11, including my dead ends
+- explanation.md — the 3-sentence explanation
+- evidence/ — screenshots from both VMs
+ ## 5. What I would do differently
 
-## 5. What I would do differently
- Next time I would check the file-sharing service and shared folder path first instead of spending time pinging 8.8.8.8 and google.com when the user specifically mentioned a shared folder problem.
-- On CMD, I would make sure to run one command per line — I accidentally pasted sc query lanmanserver and netsh on the same line once and wasted time reading the syntax error.
+- I spent too long pinging 8.8.8.8 and google.com first. Next time I'd check the file-sharing service / actual share path first since the user was talking about a shared folder, not general internet.
+- I once typed sc query lanmanserver and netsh ... on the same line in CMD and got a syntax error. I should run one command at a time.

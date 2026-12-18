@@ -11,7 +11,7 @@
 
 At first I just followed the email and checked if the internet was down. It wasn't. Both VMs could ping the gateway and 8.8.8.8 and google.com. So the email was misleading — the problem is not internet access, it's about the shared folder itself.
 
-What Madina didn't give us: the actual path of the shared folder (like \\server\share), which computer is supposed to host it, or what error the intern sees. She also said it worked on Friday, which is weird because when I checked lab01-ubuntu, Samba wasn't even installed, and lab02-win11 only had the default admin shares. So either there was another file server that isn't in this lab, or the sharing service got removed/stopped somehow.
+What Madina didn't give us: the actual path of the shared folder like \\server\share, which computer is supposed to host it, or what error the intern sees. She also said it worked on Friday, which is weird because when I checked lab01-ubuntu, Samba wasn't even installed, and lab02-win11 only had the default admin shares. So either there was another file server that isn't in this lab, or the sharing service got removed/stopped somehow.
 
 If I could ask her something, I would ask for the exact folder path and the machine name. Since I couldn't, I just assumed the folder should be reachable from the two VMs on the 192.168.240.0/24 subnet, and checked both for SMB.
 
@@ -41,8 +41,7 @@ So what I found: the network itself is working on both machines. There's just no
 I saved the full command tables in transcript-linux.md and transcript-windows.md, and screenshots in evidence/. I also wrote the 3-sentence explanation in explanation.md.
 
 ### Note for Madina (3 sentences)
-
-The new computers actually have working internet, so the internet is not broken. The intern cannot open the shared folder because there is no shared folder currently active on the network machines, Ubuntu has no file-sharing service running, and the Windows machine has no network folder connected. Once the folder is actually shared from the right host with the correct permissions, the new computers will be able to open it.
+Both new PCs still have working internet, so the connection itself is not down. What is missing is an active shared folder on the network—neither VM is serving a share that the intern can reach. Once someone shares that folder again and sets the permissions properly, both machines should be able to open it.
 
 ### Which shell was easier
 

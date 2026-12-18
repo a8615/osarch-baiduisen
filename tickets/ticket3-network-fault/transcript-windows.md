@@ -6,7 +6,7 @@
 | route print | default route 0.0.0.0 | 0.0.0.0 0.0.0.0 192.168.240.2 present | Default route ok |
 | ping 192.168.240.2 | reply | 4 received, 0% loss | Gateway reachable |
 | ping 8.8.8.8 | reply | 4 received, 0% loss | Internet routing works |
-| ping google.com | DNS and reply | resolved 142.251.13.113, 0% loss | Dead end: internet and DNS work, not a general outage |
+| ping google.com | DNS and reply | resolved 142.251.13.102, 0% loss | Dead end: internet and DNS work, not a general outage |
 | ping 192.168.240.129 | reply from Ubuntu | 4 received, 0% loss, ~1 ms | Subnet connectivity ok |
 | net view \\192.168.240.129 | list shares on Ubuntu | System error 53 has occurred. The network path was not found. | No accessible SMB path on Ubuntu |
 | net share | user shares | only C$, E$, IPC$, ADMIN$ | No custom shared folder for intern |

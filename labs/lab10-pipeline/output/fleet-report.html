@@ -1,1 +1,98 @@
-
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<style>body{font-family:sans-serif;margin:20px} td,th{border:1px solid #ccc;padding:4px 8px;text-align:left} table{border-collapse:collapse;margin:10px 0}</style>
+</head><body>
+<h1>Fleet Report</h1>
+<table>
+<tr><td>Rows in</td><td>25</td></tr>
+<tr><td>Duplicates removed</td><td>2</td></tr>
+<tr><td>Rows flagged</td><td>6</td></tr>
+<tr><td>Rows OK</td><td>17</td></tr>
+<tr><td>Check</td><td>25 = 17 + 6 + 2</td></tr>
+</table>
+<h2> (1)</h2>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeId</th><th>FullName</th><th>Hostname</th><th>OS</th><th>FreeDiskGB</th><th>Status</th><th>Issue</th></tr>
+<tr><td>E1017</td><td>Leila Suleimenova</td><td>ALM-FIN-04</td><td>Windows 11 Pro 24H2</td><td>140,7</td><td>FLAGGED</td><td>no Department</td></tr>
+</table>
+<h2>Finance (5)</h2>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeId</th><th>FullName</th><th>Hostname</th><th>OS</th><th>FreeDiskGB</th><th>Status</th><th>Issue</th></tr>
+<tr><td>E1006</td><td>Askar Omarov</td><td>ALM-FIN-02</td><td>Windows 10 Pro 22H2</td><td>3,1</td><td>OK</td><td></td></tr>
+<tr><td>E1023</td><td>Dinara Yessenova</td><td>ALM-FIN-06</td><td>Windows 11 Pro 24H2</td><td>77,3</td><td>OK</td><td></td></tr>
+<tr><td>E1007</td><td>Gulnara Zhaksylykova</td><td>ALM-FIN-03</td><td>Windows 11 Pro 23H2</td><td>96,2</td><td>OK</td><td></td></tr>
+<tr><td>E1005</td><td>Madina Serikkyzy</td><td>ALM-FIN-01</td><td>Windows 11 Pro 23H2</td><td>35</td><td>OK</td><td></td></tr>
+<tr><td>E1018</td><td>Olzhas Baimukhanov</td><td>ALM-FIN-05</td><td></td><td></td><td>FLAGGED</td><td>bad date &#39;2023-02-30&#39;; no machine report</td></tr>
+</table>
+<h2>HR (3)</h2>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeId</th><th>FullName</th><th>Hostname</th><th>OS</th><th>FreeDiskGB</th><th>Status</th><th>Issue</th></tr>
+<tr><td>E1009</td><td>Aigerim Tulegenova</td><td>ALM-HR-02</td><td>Windows 10 Pro 22H2</td><td>11,9</td><td>OK</td><td></td></tr>
+<tr><td>E1019</td><td>Assel Nurpeisova</td><td>ALM-HR-03</td><td></td><td></td><td>FLAGGED</td><td>no machine report</td></tr>
+<tr><td>E1008</td><td>Nurlan Bekov</td><td>ALM-HR-01</td><td>Windows 11 Pro 23H2</td><td>60,1</td><td>OK</td><td></td></tr>
+</table>
+<h2>IT (6)</h2>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeId</th><th>FullName</th><th>Hostname</th><th>OS</th><th>FreeDiskGB</th><th>Status</th><th>Issue</th></tr>
+<tr><td>E1001</td><td>Aruzhan Nurlanova</td><td>DESKTOP-L90681B</td><td>Майкрософт Windows 11 Pro 10.0.26300</td><td>85,2</td><td>OK</td><td></td></tr>
+<tr><td>E1003</td><td>Dana Abenova</td><td>ALM-IT-03</td><td>Windows 11 Pro 23H2</td><td>48,9</td><td>OK</td><td></td></tr>
+<tr><td>E1002</td><td>Timur Sadykov</td><td>ALM-IT-02</td><td>Windows 11 Pro 23H2</td><td>112,4</td><td>OK</td><td></td></tr>
+<tr><td>E1004</td><td>Yerlan Kassymov</td><td>ALM-IT-04</td><td>Ubuntu 24.04 LTS</td><td>201</td><td>OK</td><td></td></tr>
+<tr><td>E1020</td><td>Yerzhan Abdrakhmanov</td><td>ALM-IT-06</td><td>Windows 10 Pro 22H2</td><td>21,5</td><td>OK</td><td></td></tr>
+<tr><td>E1015</td><td>Zarina Kenzhebekova</td><td>ALM-IT-05</td><td>Windows 11 Pro 24H2</td><td>7,8</td><td>OK</td><td></td></tr>
+</table>
+<h2>Logistics (3)</h2>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeId</th><th>FullName</th><th>Hostname</th><th>OS</th><th>FreeDiskGB</th><th>Status</th><th>Issue</th></tr>
+<tr><td>E1014</td><td>Bauyrzhan Tokayev</td><td></td><td></td><td></td><td>FLAGGED</td><td>no Hostname; no machine report</td></tr>
+<tr><td>E1013</td><td>Saule Akhmetova</td><td>ALM-LOG-01</td><td>Windows 10 Pro 22H2</td><td>18,4</td><td>OK</td><td></td></tr>
+<tr><td>E1021</td><td>Togzhan Sarsenbayeva</td><td>ALM-LOG-02</td><td>Windows 11 Pro 23H2</td><td>64</td><td>OK</td><td></td></tr>
+</table>
+<h2>Sales (5)</h2>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeId</th><th>FullName</th><th>Hostname</th><th>OS</th><th>FreeDiskGB</th><th>Status</th><th>Issue</th></tr>
+<tr><td></td><td>Arman Dzhaksybekov</td><td>ALM-SAL-04</td><td></td><td></td><td>FLAGGED</td><td>no EmployeeId; no machine report</td></tr>
+<tr><td>E1010</td><td>Daniyar Mukhametov</td><td>ALM-SAL-01</td><td>Windows 11 Pro 23H2</td><td>88</td><td>OK</td><td></td></tr>
+<tr><td>E1011</td><td>Kamila Ismailova</td><td>ALM-SAL-02</td><td>Windows 11 Pro 23H2</td><td>52,6</td><td>FLAGGED</td><td>bad date &#39;03/04/2023&#39;</td></tr>
+<tr><td>E1022</td><td>Marat Iskakov</td><td>ALM-SAL-05</td><td>Windows 11 Pro 24H2</td><td>199,9</td><td>OK</td><td></td></tr>
+<tr><td>E1012</td><td>Ruslan Zhumabayev</td><td>ALM-SAL-03</td><td>Windows 11 Pro 24H2</td><td>130,2</td><td>OK</td><td></td></tr>
+</table>
+<h2>Needs attention</h2>
+<table>
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr><th>FullName</th><th>Hostname</th><th>FreeDiskGB</th><th>UptimeDays</th></tr>
+<tr><td>Yerlan Kassymov</td><td>ALM-IT-04</td><td>201</td><td>41</td></tr>
+<tr><td>Askar Omarov</td><td>ALM-FIN-02</td><td>3,1</td><td>88,9</td></tr>
+<tr><td>Aigerim Tulegenova</td><td>ALM-HR-02</td><td>11,9</td><td>120,4</td></tr>
+<tr><td>Saule Akhmetova</td><td>ALM-LOG-01</td><td>18,4</td><td>33</td></tr>
+<tr><td>Zarina Kenzhebekova</td><td>ALM-IT-05</td><td>7,8</td><td>1,1</td></tr>
+<tr><td>Yerzhan Abdrakhmanov</td><td>ALM-IT-06</td><td>21,5</td><td>64,3</td></tr>
+</table>
+<h2>Machines with no owner</h2>
+<table>
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr><th>Hostname</th><th>OS</th><th>FreeDiskGB</th><th>UptimeDays</th></tr>
+<tr><td>ALM-OLD-07</td><td>Windows 7 Professional</td><td>2.2</td><td>402.5</td></tr>
+<tr><td>ALM-MTG-01</td><td>Windows 11 Pro 23H2</td><td>90.0</td><td>11.0</td></tr>
+</table>
+<h2>Flagged rows</h2>
+<table>
+<colgroup><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>EmployeeId</th><th>FullName</th><th>Department</th><th>Hostname</th><th>Status</th><th>Issue</th></tr>
+<tr><td></td><td>Arman Dzhaksybekov</td><td>Sales</td><td>ALM-SAL-04</td><td>FLAGGED</td><td>no EmployeeId; no machine report</td></tr>
+<tr><td>E1011</td><td>Kamila Ismailova</td><td>Sales</td><td>ALM-SAL-02</td><td>FLAGGED</td><td>bad date &#39;03/04/2023&#39;</td></tr>
+<tr><td>E1014</td><td>Bauyrzhan Tokayev</td><td>Logistics</td><td></td><td>FLAGGED</td><td>no Hostname; no machine report</td></tr>
+<tr><td>E1017</td><td>Leila Suleimenova</td><td></td><td>ALM-FIN-04</td><td>FLAGGED</td><td>no Department</td></tr>
+<tr><td>E1018</td><td>Olzhas Baimukhanov</td><td>Finance</td><td>ALM-FIN-05</td><td>FLAGGED</td><td>bad date &#39;2023-02-30&#39;; no machine report</td></tr>
+<tr><td>E1019</td><td>Assel Nurpeisova</td><td>HR</td><td>ALM-HR-03</td><td>FLAGGED</td><td>no machine report</td></tr>
+</table>
+<table>
+</table>
+</body></html>

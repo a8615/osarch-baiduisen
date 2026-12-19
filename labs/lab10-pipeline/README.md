@@ -1,4 +1,4 @@
-# Lab 10 — The fleet report
+\# Lab 10 — The fleet report
 
 
 
@@ -6,7 +6,7 @@ Pair: Aimaral   Driver first half:   Machine: DESKTOP-L90681B  Date: 2026-12-19
 
 
 
-## How to run it
+\## How to run it
 
 
 
@@ -100,7 +100,7 @@ What the script does about each:
 
 
 
-## What I did
+\## What I did
 
 
 
@@ -130,7 +130,7 @@ What the script does about each:
 
 
 
-## Result
+\## Result
 
 
 
@@ -154,7 +154,7 @@ Outputs:
 
 
 
-## What did not work the first time
+\## What did not work the first time
 
 
 
@@ -168,7 +168,7 @@ Outputs:
 
 
 
-## Evidence
+\## Evidence
 
 \- output/fleet-clean.csv — clean data, flagged rows included
 

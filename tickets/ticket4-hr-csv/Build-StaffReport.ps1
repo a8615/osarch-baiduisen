@@ -3,11 +3,12 @@
     Cleans the HR staff export and builds a report by department.
 .DESCRIPTION
     Removes duplicates by email, normalises department names and dates,
-    flags records with empty required fields.
+    flags records with missing or invalid required fields, and exports
+    staff-clean.csv, staff-flagged.csv, and staff-report.html.
 .PARAMETER InputPath
     Path to the source CSV.
 .PARAMETER OutputDir
-    Directory for staff-clean.csv and staff-report.html.
+    Directory for output CSVs and staff-report.html.
 .EXAMPLE
     .\Build-StaffReport.ps1 -InputPath .\input\staff-raw.csv -OutputDir .\output
 #>
@@ -41,19 +42,16 @@ function Normalize-Department {
     }
 }
 
-function Normalize-Date {
+function Try-Normalize-Date {
     param([string]$dateStr)
     $s = ($dateStr -as [string]).Trim()
-    if (-not $s) { return '' }
-    $formats = @('dd.MM.yyyy','d.M.yyyy','yyyy-MM-dd','M/d/yyyy','MM/dd/yyyy','d/M/yyyy','dd/MM/yyyy')
+    if (-not $s) { return $null }
+    $formats = @('yyyy-MM-dd','dd.MM.yyyy','d.M.yyyy','MM/dd/yyyy','M/d/yyyy','dd/MM/yyyy','d/M/yyyy')
     $dt = [datetime]::MinValue
     if ([datetime]::TryParseExact($s, $formats, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$dt)) {
         return $dt.ToString('yyyy-MM-dd')
     }
-    if ([datetime]::TryParse($s, [ref]$dt)) {
-        return $dt.ToString('yyyy-MM-dd')
-    }
-    return $s
+    return $null
 }
 
 function Normalize-Name {
@@ -74,6 +72,7 @@ $rowsIn = $raw.Count
 $seenEmails = @{}
 $cleanList = @()
 $flaggedList = @()
+$duplicatesRemoved = 0
 
 foreach ($row in $raw) {
     $id     = ($row.EmployeeID -as [string]).Trim()
@@ -81,27 +80,35 @@ foreach ($row in $raw) {
     $email  = ($row.Email -as [string]).Trim().ToLower()
     $dept   = Normalize-Department $row.Department
     $pos    = ($row.Position -as [string]).Trim()
-    $date   = Normalize-Date $row.HireDate
+    $rawDate= ($row.HireDate -as [string]).Trim()
+    $date   = Try-Normalize-Date $rawDate
     $salary = ($row.Salary -as [string]).Trim()
 
-    $isEmailValid = $email -match '^[^@\s]+@[^@\s]+\.[^@\s]+$'
-    $isSalaryValid = $salary -match '^\d+(\.\d+)?$'
+    $reasons = @()
+    if (-not $id) { $reasons += 'Missing EmployeeID' }
+    if (-not $name) { $reasons += 'Missing FullName' }
+    if (-not $email -or ($email -notmatch '^[^@\s]+@[^@\s]+\.[^@\s]+$')) { $reasons += 'Invalid/Missing Email' }
+    if (-not $dept) { $reasons += 'Missing Department' }
+    if (-not $pos) { $reasons += 'Missing Position' }
+    if (-not $date) { $reasons += "Invalid/Missing HireDate ($rawDate)" }
+    if (-not $salary -or ($salary -notmatch '^\d+(\.\d+)?$')) { $reasons += 'Invalid/Missing Salary' }
 
-    if (-not $id -or -not $name -or -not $email -or -not $isEmailValid -or -not $dept -or -not $pos -or -not $date -or -not $isSalaryValid) {
+    if ($reasons.Count -gt 0) {
         $flaggedList += [PSCustomObject]@{
             EmployeeID = $id
             FullName   = $name
             Email      = $email
             Department = $dept
             Position   = $pos
-            HireDate   = $date
+            HireDate   = $rawDate
             Salary     = $salary
-            Reason     = "Missing/invalid required field"
+            Reason     = ($reasons -join '; ')
         }
         continue
     }
 
     if ($seenEmails.ContainsKey($email)) {
+        $duplicatesRemoved++
         continue
     }
     $seenEmails[$email] = $true
@@ -113,13 +120,14 @@ foreach ($row in $raw) {
         Department = $dept
         Position   = $pos
         HireDate   = $date
-        Salary     = $salary
+        Salary     = [decimal]$salary
     }
 }
 
-$duplicatesRemoved = $rowsIn - $cleanList.Count - $flaggedList.Count
 $cleanCsvPath = Join-Path $OutputDir 'staff-clean.csv'
+$flaggedCsvPath = Join-Path $OutputDir 'staff-flagged.csv'
 $cleanList | Export-Csv -Path $cleanCsvPath -NoTypeInformation -Encoding UTF8
+$flaggedList | Export-Csv -Path $flaggedCsvPath -NoTypeInformation -Encoding UTF8
 
 $grouped = $cleanList | Group-Object Department | Sort-Object Name
 $totalCount = $cleanList.Count
@@ -135,10 +143,17 @@ $htmlLines += "<p>Total employees: $totalCount | Total salary: $totalSalary</p>"
 
 foreach ($g in $grouped) {
     $groupSalary = ($g.Group | Measure-Object -Property Salary -Sum).Sum
-    $htmlLines += "<h2>" + $g.Name + " (" + $g.Count + " employees) - Total salary: " + $groupSalary + "</h2>"
+    $deptEsc = [System.Net.WebUtility]::HtmlEncode($g.Name)
+    $htmlLines += "<h2>$deptEsc ($($g.Count) employees) - Total salary: $groupSalary</h2>"
     $htmlLines += '<table><tr><th>EmployeeID</th><th>FullName</th><th>Email</th><th>Position</th><th>HireDate</th><th>Salary</th></tr>'
     foreach ($item in $g.Group) {
-        $htmlLines += "<tr><td>$($item.EmployeeID)</td><td>$($item.FullName)</td><td>$($item.Email)</td><td>$($item.Position)</td><td>$($item.HireDate)</td><td>$($item.Salary)</td></tr>"
+        $idEsc     = [System.Net.WebUtility]::HtmlEncode($item.EmployeeID)
+        $nameEsc   = [System.Net.WebUtility]::HtmlEncode($item.FullName)
+        $emailEsc  = [System.Net.WebUtility]::HtmlEncode($item.Email)
+        $posEsc    = [System.Net.WebUtility]::HtmlEncode($item.Position)
+        $dateEsc   = [System.Net.WebUtility]::HtmlEncode($item.HireDate)
+        $salaryEsc = [System.Net.WebUtility]::HtmlEncode([string]$item.Salary)
+        $htmlLines += "<tr><td>$idEsc</td><td>$nameEsc</td><td>$emailEsc</td><td>$posEsc</td><td>$dateEsc</td><td>$salaryEsc</td></tr>"
     }
     $htmlLines += '</table>'
 }

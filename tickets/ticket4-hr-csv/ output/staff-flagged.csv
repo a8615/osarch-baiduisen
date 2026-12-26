@@ -1,0 +1,5 @@
+"EmployeeID","FullName","Email","Department","Position","HireDate","Salary","Reason"
+"1042","Тест Тестов","test@company.kz","Finance","Accountant","31.02.2023","400000","Invalid/Missing HireDate (31.02.2023)"
+"1039","Бекзат Ғазизов","","Information Technology","Developer","2023-02-01","500000","Invalid/Missing Email"
+"1041","","n.a@company.kz","Sales","Sales Representative","2024-01-15","360000","Missing FullName"
+"1040","Карина Ли","k.li@company.kz","","Analyst","2022-05-05","450000","Missing Department"

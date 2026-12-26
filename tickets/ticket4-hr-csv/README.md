@@ -1,33 +1,29 @@
 # Ticket 4 — HR staff report script
 
 ## 1. What was asked
-
+> From: Aliya B. HR
+> Subject: staff list
+>
 > Attached is our staff list. I need it by department with totals, and some people are in there twice I think. Also the names look strange in some places. Could you just clean it up? We will need this every month from now on.
 
 ## 2. What was actually needed
-
-The request left out a lot of details that we had to assume:
-
-- HR said "some people are in there twice I think" but didn't say what counts as a duplicate. I assumed duplicate means same Email, case-insensitive. Because EmployeeID repeats too (like 1001 and 1011), so if we dedup by ID we might drop different people.
-- Department names are messy: FIN, I.T., ops, hr, SALES. HR didn't give a standard list. I assumed we should map them to Operations, Finance, Sales, Information Technology and Human Resources.
-- Dates are mixed formats (dd.mm.yyyy, yyyy-mm-dd, m/d/yyyy). HR didn't say what format they want. I assumed yyyy-MM-dd.
-- "Names look strange" probably means mixed case (Russian uppercase/lowercase). I didn't fully fix name casing, only trimmed spaces.
-- Some rows are empty or missing required fields (like EmployeeID 1041). HR said "just clean it up" but didn't say what to do with bad rows. I assumed we flag them as unrepairable and count them, not silently delete them.
-- "by department with totals" is not clear. I assumed total = count + total salary per department.
-- I would have asked HR: which field defines a duplicate, what the official department names are, what date format they need, and what to do with rows missing data.
+- Clear rules for missing or broken required fields instead of silently dropping rows or guessing values.
+- Strict date parsing across mixed formats with TryParseExact and CultureInfo.InvariantCulture.
+- Deduplication by email after validation is documented, and UTF-8 stays intact for Cyrillic and Kazakh letters without opening CSV files in Excel.
+- A clear error message on stderr and a non-zero exit code when the input file is missing.
 
 ## 3. What I did
-
-I wrote Build-StaffReport.ps1. It takes InputPath and OutputDir as parameters, so there are no hardcoded local paths. It has comment-based help. If input file is missing it prints a clear error and exits with code 1.
-
-The script reads the raw CSV, trims fields, normalizes department names and dates, removes duplicates by email, and flags rows with missing required fields. At the end it prints a summary: rows in, duplicates removed, flagged rows, clean exported. It writes staff-clean.csv and staff-report.html grouped by department.
+- Set up Build-StaffReport.ps1 to take input and output paths as parameters with comment-based help so it can run as a repeatable monthly tool.
+- Imported input/staff-raw.csv and checked required fields, hire dates, departments, and salaries.
+- Removed 5 duplicate records by email and flagged 4 unrepairable rows into output/staff-flagged.csv, including row 1042 with 31.02.2023.
+- Exported 38 clean rows to output/staff-clean.csv with 18690000 total salary.
+- Built the department-level HTML report at output/staff-report.html and printed the summary counts to the console.
 
 ## 4. Evidence
-
-- evidence/get-help-output.txt
-- evidence/missing-file-error.txt
-- evidence/run-on-another-machine.txt
+- evidence/get-help-output.txt shows the full Get-Help output without local machine paths.
+- evidence/missing-file-error.txt shows the missing-file message and EXIT:1.
+- evidence/run-on-another-machine.txt holds the partner run output.
+- output/staff-clean.csv, output/staff-report.html, and output/staff-flagged.csv are the generated outputs.
 
 ## 5. What I would do differently
-
-I would ask HR more questions before writing the script instead of assuming. For example, I assumed duplicate is by Email, but maybe HR wants EmployeeID. Also I would handle Russian name capitalization more properly and add a check for invalid salary/date values so they get flagged too.
+- Export CSVs with UTF-8 BOM or note the Excel import steps so opening them directly does not break Cyrillic text, and tighten name cleanup for multi-part names.

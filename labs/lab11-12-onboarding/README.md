@@ -61,7 +61,6 @@ Bad input on both: one useful line and exit 2.
 ## What did not work the first time
 
 - At first tool.ps1 took positional arguments and used -match, not -Action/-UserName and -cmatch. Had to rewrite the param block and checks.
-- Add-LocalGroupMember -Group Users failed because this Windows is Russian and the group is called Пользователи. I fixed it by resolving the group with SID S-1-5-32-545.
 - The scheduled task did not run at first (LastTaskResult 267011). After using Start-ScheduledTask manually it ran with result 0.
 - During the first Linux recording the two passwords for passwd did not match, so I deleted the user and recorded the transcript again.
 

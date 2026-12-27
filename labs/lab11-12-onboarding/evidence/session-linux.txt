@@ -1,1 +1,43 @@
-
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh users
+1000     seat0            2026-12-27 16:03
+1000     tty1             2026-12-27 16:03
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh check dabenova
+id: 'dabenova': no such user
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh -h
+usage: tool.sh [disk|users|check <user>|newuser <user>]
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh dsk; echo "exit=$?"
+tool.sh: 'dsk' is not an entry. Use disk, users, check or newuser.
+exit=2
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh check; echo "exit=$?"
+tool.sh: give a user name, for example: tool.sh check dabenova
+exit=2
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh check 1x; echo "exit=$?"
+tool.sh: user name must be 3-16 lowercase letters or digits, got '1x'
+exit=2
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh check dabenova
+id: 'dabenova': no such user
+student@lab1:~/lab11-12-onboarding$ sudo ./scripts/tool.sh newuser dabenova
+[sudo: authenticate] Password:
+New password:
+Retype new password:
+passwd: password updated successfully
+student@lab1:~/lab11-12-onboarding$ ./scripts/tool.sh check dabenova
+uid=1001(dabenova) gid=1001(dabenova) groups=1001(dabenova),50(staff)
+student@lab1:~/lab11-12-onboarding$ sudo chage -l dabenova
+Last password change                                    : password must be changed
+Password expires                                        : password must be changed
+Password inactive                                       : password must be changed
+Account expires                                         : never
+Minimum number of days between password change          : 0
+Maximum number of days between password change          : 99999
+Number of days of warning before password expires       : 7
+student@lab1:~/lab11-12-onboarding$ ls -ld /home/dabenova
+drwxr-x--- 2 dabenova dabenova 4096 Dec 27 16:42 /home/dabenova
+student@lab1:~/lab11-12-onboarding$ sudo ./scripts/tool.sh newuser dabenova; echo "exit=$?"
+tool.sh: account 'dabenova' already exists - nothing changed.
+exit=3
+student@lab1:~/lab11-12-onboarding$ exit
+exit
+Script done on 2026-12-27 16:44:44+00:00 [COMMAND_EXIT_CODE="0"]
+student@lab1:~/lab11-12-onboarding$ cat ~/lab11-12-onboarding/evidence/shellcheck.txt
+exit 0

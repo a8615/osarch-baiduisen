@@ -1,1 +1,48 @@
+﻿=== Windows ScheduledTask ===
+
+
+LastRunTime        : 27.12.2026 20:50:21
+LastTaskResult     : 0
+NextRunTime        : 27.12.2026 20:55:39
+NumberOfMissedRuns : 5
+TaskName           : Lab11-Disk
+TaskPath           : 
+PSComputerName     : 
+
+
+
+=== Windows disk.log ===
+
+Name        Used         Free
+----        ----         ----
+C    85535432704  92898643968
+D    56161763328 109512192000
+E      103206912 165570748416
+
+=== Linux cron ===
+* * * * * /home/student/lab11-12-onboarding/scripts/tool.sh disk >> /home/student/disk.log 2>&1
+--- disk.log ---
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           671M  1.6M  669M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv  12G  6.9G  3.8G  65% /
+tmpfs           1.7G     0  1.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           1.7G     0  1.7G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+/dev/sda2       2.0G  276M  1.6G  16% /boot
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           336M   12K  336M   1% /run/user/1000
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           671M  1.6M  669M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv  12G  6.9G  3.8G  65% /
+tmpfs           1.7G     0  1.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           1.7G     0  1.7G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+/dev/sda2       2.0G  276M  1.6G  16% /boot
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           336M   12K  336M   1% /run/user/1000
+
 

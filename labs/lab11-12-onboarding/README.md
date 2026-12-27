@@ -1,4 +1,4 @@
-# Lab 11 + 12 — tool.sh and tool.ps1
+# Lab 11 + 12 — One tool, two shells, Onboarding, twice
 Pair: Aimaral Driver first half: Machine:  Date: 2026-12-27
 ## How to run it
 

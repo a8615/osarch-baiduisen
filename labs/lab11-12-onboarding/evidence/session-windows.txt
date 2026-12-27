@@ -50,12 +50,6 @@ PS C:\Users\admin\Downloads\osarch-baiduisen-main (1)\osarch-baiduisen-main\labs
 
 
 
-
-
-
-
-
-
 PS C:\Users\admin\Downloads\osarch-baiduisen-main (1)\osarch-baiduisen-main\labs\lab11-12-onboarding> .\scripts\tool.ps1
 1) Disk  2) Users  3) Check  4) NewUser  q) Quit
 

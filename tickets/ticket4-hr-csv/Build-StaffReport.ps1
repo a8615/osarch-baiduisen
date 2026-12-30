@@ -130,8 +130,8 @@ foreach ($row in $raw) {
 
 $cleanCsvPath = Join-Path $OutputDir 'staff-clean.csv'
 $flaggedCsvPath = Join-Path $OutputDir 'staff-flagged.csv'
-$cleanList | Export-Csv -Path $cleanCsvPath -Encoding UTF8
-$flaggedList | Export-Csv -Path $flaggedCsvPath -Encoding UTF8
+$cleanList | Export-Csv -Path $cleanCsvPath -Encoding utf8BOM
+$flaggedList | Export-Csv -Path $flaggedCsvPath -Encoding utf8BOM
 
 $grouped = $cleanList | Group-Object Department | Sort-Object Name
 $totalCount = $cleanList.Count
